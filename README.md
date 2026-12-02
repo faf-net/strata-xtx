@@ -81,6 +81,13 @@ Against the unchanged 0.2.23 release, measured alternating (Strata's `tools/stra
 
 What I did not measure: the RX 7900 XT, a card in a full PCIe x16 slot, any other model or quant, Windows.
 
+## Strata 0.2.24: built, tested, briefly in use and taken back (2 Dec 2026)
+
+- The patch applies unchanged to the 0.2.24 source as well (`0.2.24-xtx3`, engine 0.1.72). The build passed every check, is as fast as `0.2.23-xtx3` and ran on 2 Dec from 15:08 to 18:19.
+- With engine 0.1.72, however, about one load in six writes 14 to 24 % slower in most of its answers, until it is unloaded: 2 of 13 loads with the release package, 4 of 26 with this build, 0 of 27 with engines 0.1.69 and 0.1.70 in the same sessions. Reading a 32K prompt was not affected in the slow loads. As the unchanged release package shows it too, the cause is not the patch. I stay on `0.2.23-xtx3` for now and do not merge a branch for 0.2.24 into `main`.
+
+Raw data: [`messen/daten/2026-12-02-strata-xtx-0.2.24/`](https://github.com/faf-net/ugreen-idx6011-egpu-llm/tree/main/messen/daten/2026-12-02-strata-xtx-0.2.24) in the setup repository (README inside).
+
 ## Strata 0.2.23: new CPU kernels without effect on this machine
 
 - **No new engine package for Linux.** The 0.2.23 release brings control 0.1.70 and new Inkling engines; the Linux engine for Qwen stays 0.1.69. The shared engine source changes all the same, and this build compiles it anew (it reports 0.1.70). The patch applied unchanged and is, apart from the build name, the same as on 0.2.22. Unlike the release, the engine here is compiled from the new source, with #7075 and the other changes of 0.2.23.

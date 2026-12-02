@@ -81,6 +81,13 @@ Gegen das unveränderte Release 0.2.23, im Wechsel gemessen (Stratas `tools/stra
 
 Nicht gemessen habe ich: die RX 7900 XT, eine Karte in einem vollen PCIe-x16-Steckplatz, ein anderes Modell oder Quant, Windows.
 
+## Strata 0.2.24: gebaut, geprüft, kurz in Betrieb und zurückgenommen (02.12.2026)
+
+- Der Patch greift auch auf dem Quelltext von 0.2.24 unverändert (`0.2.24-xtx3`, Engine 0.1.72). Der Bau bestand alle Prüfungen, ist so schnell wie `0.2.23-xtx3` und lief am 02.12. von 15:08 bis 18:19 Uhr.
+- Mit der Engine 0.1.72 schreibt aber etwa jede sechste Ladung in den meisten Antworten 14 bis 24 % langsamer, bis sie entladen wird: beim Release-Paket 2 von 13 Ladungen, bei diesem Bau 4 von 26, bei den Engines 0.1.69 und 0.1.70 in denselben Sitzungen 0 von 27. Das Einlesen eines 32K-Prompts war in den langsamen Ladungen nicht betroffen. Da es auch das unveränderte Release-Paket trifft, liegt die Ursache nicht im Patch. Ich bleibe vorerst bei `0.2.23-xtx3` und baue einen Zweig für 0.2.24 nicht in `main` ein.
+
+Rohdaten: [`messen/daten/2026-12-02-strata-xtx-0.2.24/`](https://github.com/faf-net/ugreen-idx6011-egpu-llm/tree/main/messen/daten/2026-12-02-strata-xtx-0.2.24) im Einrichtungs-Repository (README darin).
+
 ## Strata 0.2.23: neue CPU-Kernel ohne Wirkung auf dieser Maschine
 
 - **Kein neues Engine-Paket für Linux.** Das Release 0.2.23 bringt Control 0.1.70 und neue Inkling-Engines; die Linux-Engine für Qwen bleibt 0.1.69. Der gemeinsame Engine-Quelltext ändert sich trotzdem, und dieser Bau übersetzt ihn neu (meldet 0.1.70). Der Patch greift unverändert und ist bis auf den Baunamen derselbe wie auf 0.2.22. Anders als im Release ist die Engine hier aus dem neuen Quelltext übersetzt, mit #7075 und den übrigen Änderungen von 0.2.23.
