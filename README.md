@@ -2,6 +2,8 @@
 
 Strata for one Radeon RX 7900 XTX under Linux: reads prompts 1.3 to 2.0 times as fast as the official release, without a single switch in the run configuration.
 
+Part of [Liberbench](https://github.com/faf-net/liberbench-ugreen-idx6011), the field report on a 125B model on a UGREEN iDX6011 Pro NAS with this card in an OCuLink dock.
+
 [Deutsche Fassung](README.de.md)
 
 | Against the 0.2.28 release, measured on the same card | Release | strata-xtx `0.2.28-xtx3` |

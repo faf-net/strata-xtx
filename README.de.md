@@ -2,6 +2,8 @@
 
 Strata für eine Radeon RX 7900 XTX unter Linux: liest Prompts 1,3- bis 2,0-mal so schnell wie das offizielle Release, ohne einen einzigen Schalter in der Laufkonfiguration.
 
+Teil von [Liberbench](https://github.com/faf-net/liberbench-ugreen-idx6011), dem Erfahrungsbericht über ein 125B-Modell auf einem UGREEN iDX6011 Pro mit dieser Karte im OCuLink-Dock.
+
 [English version](README.md)
 
 | Gegenüber dem Release 0.2.28, auf derselben Karte gemessen | Release | strata-xtx `0.2.28-xtx3` |
