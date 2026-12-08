@@ -13,7 +13,7 @@ Teil von [Liberbench](https://github.com/faf-net/liberbench-ugreen-idx6011), dem
 | Prompt mit 250.000 Token einlesen | 102 s¹ | **79 s** |
 | Schreiben im Chat | 72,9 Token/s | 82,5 Token/s |
 | Schreiben im Agent-Test | 78,0 Token/s | 86,4 Token/s |
-| Qualität (eigener Aufgabensatz, 102 Aufgaben) | gleich | gleich |
+| Qualität (eigener Aufgabensatz, 102 Aufgaben) | gleich | 96–98 in je 6 Läufen, beide Modelle |
 
 ¹ Am 04.12.2026 auf 0.2.25 gemessen: 0.2.29 bringt für diese Karte kein neues Engine-Paket, das Release läuft hier mit derselben Engine 0.1.73.
 

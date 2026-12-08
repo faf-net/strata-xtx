@@ -13,7 +13,7 @@ Part of [Liberbench](https://github.com/faf-net/liberbench-ugreen-idx6011), the 
 | Reading a prompt of 250,000 tokens | 102 s¹ | **79 s** |
 | Decode in chat | 72.9 tokens/s | 82.5 tokens/s |
 | Decode in the agent run | 78.0 tokens/s | 86.4 tokens/s |
-| Quality (my own task set, 102 tasks) | same | same |
+| Quality (my own task set, 102 tasks) | same | 96–98 in 6 runs each, both models |
 
 ¹ Measured on 0.2.25 on 4 Dec 2026: 0.2.29 brings no new engine package for this card, the release runs here with the same engine 0.1.73.
 
