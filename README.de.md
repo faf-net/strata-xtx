@@ -6,18 +6,18 @@ Teil von [Liberbench](https://github.com/faf-net/liberbench-ugreen-idx6011), dem
 
 [English version](README.md)
 
-| Gegenüber dem Release 0.2.29, auf derselben Karte gemessen | Release | strata-xtx `0.2.29-xtx3` |
+| Gegenüber dem Release 0.2.30, auf derselben Karte gemessen | Release | strata-xtx `0.2.30-xtx3` |
 |---|---:|---:|
-| Prompt mit 4.000 Token einlesen | 843 Token/s | **1.601 Token/s** |
-| Prompt mit 32.000 Token einlesen | 2.263 Token/s | **3.001 Token/s** |
-| Prompt mit 250.000 Token einlesen | 102 s¹ | **79 s** |
-| Schreiben im Chat | 72,9 Token/s | 82,5 Token/s |
-| Schreiben im Agent-Test | 78,0 Token/s | 86,4 Token/s |
+| Prompt mit 4.000 Token einlesen | 846 Token/s | **1.682 Token/s** |
+| Prompt mit 32.000 Token einlesen | 2.332 Token/s | **3.138 Token/s** |
+| Prompt mit 250.000 Token einlesen | 102 s¹ | **77 s** |
+| Schreiben im Chat | 69,2 Token/s | 79,5 Token/s |
+| Schreiben im Agent-Test | 80,2 Token/s | 87,1 Token/s |
 | Qualität (eigener Aufgabensatz, 102 Aufgaben) | gleich | 96–98 in je 6 Läufen, beide Modelle |
 
-¹ Am 04.12.2026 auf 0.2.25 gemessen: 0.2.29 bringt für diese Karte kein neues Engine-Paket, das Release läuft hier mit derselben Engine 0.1.73.
+¹ Am 04.12.2026 auf 0.2.25 gemessen: 0.2.30 bringt für diese Karte kein neues Paket der Haupt-Engine, das Release läuft hier mit derselben Engine 0.1.73.
 
-**Stand 08.12.2026:** Aktuell ist `0.2.29-xtx3` auf Strata v0.2.29 (Zweig `xtx-0.2.29`). Der Patch greift unverändert. Für diese Karte bringt 0.2.29 kein neues Engine-Paket, die Engine des Release bleibt 0.1.73 wie in 0.2.25; dieser Bau übersetzt den Quelltext von 0.2.29. Was sich je Strata-Version für den Patch geändert hat, steht unter [Versionen](#versionen).
+**Stand 13.12.2026:** Aktuell ist `0.2.30-xtx3` auf Strata v0.2.30 (Zweig `xtx-0.2.30`). Der Patch greift unverändert. Für diese Karte bringt 0.2.30 kein neues Paket der Haupt-Engine, die Engine des Release bleibt 0.1.73 wie in 0.2.25; dieser Bau übersetzt den Quelltext von 0.2.30. Was sich je Strata-Version für den Patch geändert hat, steht unter [Versionen](#versionen).
 
 Einzustellen ist nichts: Die Engine erkennt die Karte und schaltet die Beschleunigung selbst ein. Ein Schalter stellt sie ab, und meldet die Engine nicht-endliche Werte, startet der Server sie von selbst im exakten Modus neu. Der Preis: Die Antworten sind nicht Bit für Bit dieselben wie beim Release, und die Karte zieht beim Einlesen 25 bis 30 W mehr (Einzelheiten unter „Was ich gemessen habe“).
 
@@ -40,39 +40,39 @@ Dazu kommt:
 - **Abschalten.** `STRATA_GFX1100_DEFAULTS=0` schaltet die ganze Tabelle ab und mit ihr die Regel für die Stückgröße.
 - **Neustart bei Rechenfehlern (Selbstrettung).** Meldet die Engine nicht-endliche Werte und hilft Stratas eigener zweiter Versuch nicht, startet der Server die Engine einmal ohne die Tabelle (und ab 0.2.19 ohne Stratas eigene RDNA3-Voreinstellungen, `STRATA_GFX11_DEFAULTS=0`) neu und läuft im langsameren, exakten Modus weiter. Die Anfrage, die das auslöst, endet selbst mit einem Fehler (HTTP 503); die folgenden werden beantwortet. `STRATA_GFX1100_RESCUE=0` im `env` der Laufkonfiguration schaltet diesen Neustart ab.
 
-Die Engine schreibt beim Start eine Zeile mit dem Namen des Baus (`0.2.29-xtx3`) und eine Zeile mit den Schaltern, die sie gesetzt hat. Ein Protokoll sagt damit immer, was gelaufen ist. `strata --version` bleibt unverändert.
+Die Engine schreibt beim Start eine Zeile mit dem Namen des Baus (`0.2.30-xtx3`) und eine Zeile mit den Schaltern, die sie gesetzt hat. Ein Protokoll sagt damit immer, was gelaufen ist. `strata --version` bleibt unverändert.
 
 ## Was ich gemessen habe
 
-Hardware: RX 7900 XTX in einem OCuLink-x4-Dock an einer UGREEN iDX6011 Pro (62 GiB RAM), Karte in meiner leisen Leistungseinstellung. Modell: Qwen3.8-Flash-Next IQ3_XXS, einmal unverändert und einmal als Variante mit Steuervektor und Bildeingang. Alle Werte sind am 08.12.2026 auf Strata 0.2.29 (`0.2.29-xtx3`) gemessen, wo nichts anderes dabeisteht; der Aufbau ist in [Liberbench](https://github.com/faf-net/liberbench-ugreen-idx6011) beschrieben.
+Hardware: RX 7900 XTX in einem OCuLink-x4-Dock an einer UGREEN iDX6011 Pro (62 GiB RAM), Karte in meiner leisen Leistungseinstellung. Modell: Qwen3.8-Flash-Next IQ3_XXS, einmal unverändert und einmal als Variante mit Steuervektor und Bildeingang. Alle Werte sind am 13.12.2026 auf Strata 0.2.30 (`0.2.30-xtx3`) gemessen, wo nichts anderes dabeisteht; der Aufbau ist in [Liberbench](https://github.com/faf-net/liberbench-ugreen-idx6011) beschrieben.
 
 Einlesen eines frischen Prompts in Token je Sekunde (Median aus zwei bis drei Läufen):
 
 | Prompt-Token | Normales Modell | Mit Steuervektor | Dauer, normales Modell |
 |---|---:|---:|---:|
-| 4.069 | 1.530 | 1.507 | 2,7 s |
-| 16.251 | 2.503 | 2.373 | 6,5 s |
-| 65.027 | 3.456 | 3.490 | 18,8 s |
-| 130.039 | 3.426 | 3.459 | 38,0 s |
-| 248.040 | 3.337 | 3.392 | 74,3 s |
+| 4.077 | 1.562 | 1.489 | 2,6 s |
+| 16.254 | 2.546 | 2.377 | 6,4 s |
+| 65.025 | 3.506 | 3.507 | 18,5 s |
+| 130.027 | 3.452 | 3.501 | 37,7 s |
+| 248.054 | 3.346 | 3.377 | 74,2 s |
 
-Gegen das unveränderte Release 0.2.29, im Wechsel gemessen (Stratas `tools/strata_bench.py --long`, drei Runden, jede Engine frisch geladen, normales Modell):
+Gegen das unveränderte Release 0.2.30, im Wechsel gemessen (Stratas `tools/strata_bench.py --long`, drei Runden, jede Engine frisch geladen, normales Modell):
 
-| Median | Release 0.2.29 | Dieser Bau |
+| Median | Release 0.2.30 | Dieser Bau |
 |---|---:|---:|
-| Prompt 4K, Token/s | 843 | 1.601 |
-| Prompt 16K, Token/s | 1.994 | 2.515 |
-| Prompt 32K, Token/s | 2.263 | 3.001 |
-| Schreiben im Chat, Token/s | 72,9 | 82,5 |
-| Schreiben im Agent-Test, Token/s | 78,0 | 86,4 |
+| Prompt 4K, Token/s | 846 | 1.682 |
+| Prompt 16K, Token/s | 1.988 | 2.537 |
+| Prompt 32K, Token/s | 2.332 | 3.138 |
+| Schreiben im Chat, Token/s | 69,2 | 79,5 |
+| Schreiben im Agent-Test, Token/s | 80,2 | 87,1 |
 
-- **Die Tabelle ist der ganze Unterschied.** Derselbe Bau mit `STRATA_GFX1100_DEFAULTS=0` liest 16K mit 1.862 bis 2.000 Token je Sekunde und 58K mit 2.471 bis 2.551, also wie das Release; mit der Tabelle liest dasselbe normale Modell 16K mit 2.490 bis 2.542 und 58K mit 3.194 bis 3.485 (derselbe Bau, derselbe Tag). Auf 0.2.20 waren es ohne Tabelle 1.454 und 1.427 in Stücken von 8K.
-- **Ein Prompt von 250.000 Token:** 79 s mit diesem Bau, 102 s auf dem unveränderten Release (mit derselben Engine am 04.12. gemessen; 0.2.20: 175 s); bei 128.000 Token 33 gegen 45 s. Der Prompt des Aufgabensatzes mit 247.954 Token brauchte 73,3 bis 75,1 s (beide Modelle). Die im Prompt versteckte Zahl wurde jedes Mal gefunden.
-- **Schreiben: etwas schneller.** Im Wechselvergleich lag dieser Bau im Chat-Teil 13 % und im Agent-Teil 11 % über dem Release; im Format der Release-Notes von Strata (Prosa und ein Dokument mit 4K, je vier Ladungen) 68,2 und 73,3 gegen 64,7 und 63,2 Token je Sekunde mit Steuervektor. Nach langen Prompts schreibt er mit 58 bis 66 und bei langen Antworten mit 68 bis 72 Token je Sekunde; Vergleichswerte des Release gibt es dafür auf 0.2.29 nicht.
-- **Qualität:** Mein Aufgabensatz ergibt auf 0.2.29 mit beiden Modellen 96 von 102, in fünf Wiederholungen am selben Abend 97 bis 98 (normal) und 96 bis 98 (mit Steuervektor); zwischen zwei Läufen kippten bis zu drei Aufgaben, auch bei Temperatur 0. Auf den Bauten von 0.2.15 bis 0.2.29 lagen beide Modelle zwischen 95 und 98. Diese Zahlen sind am 03.12.2026 neu bewertet, weil die Prüfung richtige Antworten „gibt es nicht“ übersehen hatte ([Einzelheiten](https://github.com/faf-net/liberbench-ugreen-idx6011/blob/main/docs/releases.de.md#korrektur-03122026-aufgabensatz-neu-bewertet)). Auf dem unveränderten Release 0.2.16 war es dasselbe wie auf diesem Bau: Einzelne Aufgaben besteht das Modell mal ja, mal nein, auf beiden Fassungen (je fünfmal wiederholt). Einen Unterschied von wenigen Punkten kann ein Satz von 102 Aufgaben allerdings nicht zeigen; ein größerer gepaarter Vergleich mit dem Release steht noch aus.
-- **Dauerlauf:** 90 Minuten gemischte Anfragen auf dem Modell mit Steuervektor: 1.309 Anfragen, keine fehlgeschlagen, 187 von 187 versteckten Zahlen gefunden, kein nicht-endlicher Wert im Engine-Protokoll, verfügbarer RAM nie unter 5,6 GiB.
-- **Selbstrettung:** Mit Stratas eingebauter Fehlerinjektion endete die auslösende Anfrage mit einem Fehler (HTTP 503), der Server startete die Engine einmal ohne die Tabelle neu und beantwortete die folgenden Anfragen, auf 0.2.17 mit beiden Modellen, auf 0.2.18 bis 0.2.29 mit dem Modell mit Steuervektor. Ein Prompt von 16K wurde danach mit rund 1.300 bis 1.360 Token je Sekunde gelesen, also im langsamen Modus, und die Zahl gefunden.
-- **Strom:** Beim Einlesen zieht die Karte mit der Tabelle 25 bis 30 W mehr (292 bis 300 W gegen 267 bis 270 W, am 18.11.2026 gegen das Release 0.2.14 gemessen). Weil das Einlesen halb so lange dauert, ist die Energie je gelesenem Token trotzdem rund halb so hoch: 0,033 bis 0,047 gegen 0,070 bis 0,087 Wh je 1.000 Token (0,036 beim Modell mit Steuervektor auf 0.2.29, 0,038 beim normalen). Beim Schreiben ist die Leistung gleich.
+- **Die Tabelle ist der ganze Unterschied.** Derselbe Bau mit `STRATA_GFX1100_DEFAULTS=0` liest 16K mit 1.975 bis 2.070 Token je Sekunde und 58K mit 2.507 bis 2.609, also wie das Release; mit der Tabelle liest dasselbe normale Modell 16K mit 2.384 bis 2.607 und 58K mit 3.408 bis 3.542 (derselbe Bau, derselbe Tag). Auf 0.2.20 waren es ohne Tabelle 1.454 und 1.427 in Stücken von 8K.
+- **Ein Prompt von 250.000 Token:** 77 s mit diesem Bau, 102 s auf dem unveränderten Release (mit derselben Engine am 04.12. gemessen; 0.2.20: 175 s); bei 128.000 Token 33 gegen 45 s. Der Prompt des Aufgabensatzes mit 247.954 Token brauchte 71,1 bis 72,1 s (beide Modelle). Die im Prompt versteckte Zahl wurde jedes Mal gefunden.
+- **Schreiben: etwas schneller.** Im Wechselvergleich lag dieser Bau im Chat-Teil 15 % und im Agent-Teil 9 % über dem Release; im Format der Release-Notes von Strata (Prosa und ein Dokument mit 4K, je vier Ladungen) 68,6 und 73,3 gegen 64,4 und 67,2 Token je Sekunde mit Steuervektor. Nach langen Prompts schreibt er mit 62 bis 66 und bei langen Antworten mit 70 bis 73 Token je Sekunde; Vergleichswerte des Release gibt es dafür auf 0.2.30 nicht.
+- **Qualität:** Mein Aufgabensatz ergibt auf 0.2.30 mit beiden Modellen 97 von 102, in fünf Wiederholungen am selben Tag 96 bis 97 (normal) und 96 bis 98 (mit Steuervektor); zwischen zwei Läufen kippten bis zu drei Aufgaben, auch bei Temperatur 0. Auf den Bauten von 0.2.15 bis 0.2.30 lagen beide Modelle zwischen 95 und 98. Diese Zahlen sind am 03.12.2026 neu bewertet, weil die Prüfung richtige Antworten „gibt es nicht“ übersehen hatte ([Einzelheiten](https://github.com/faf-net/liberbench-ugreen-idx6011/blob/main/docs/releases.de.md#korrektur-03122026-aufgabensatz-neu-bewertet)). Auf dem unveränderten Release 0.2.16 war es dasselbe wie auf diesem Bau: Einzelne Aufgaben besteht das Modell mal ja, mal nein, auf beiden Fassungen (je fünfmal wiederholt). Einen Unterschied von wenigen Punkten kann ein Satz von 102 Aufgaben allerdings nicht zeigen; ein größerer gepaarter Vergleich mit dem Release steht noch aus.
+- **Dauerlauf:** 90 Minuten gemischte Anfragen auf dem Modell mit Steuervektor: 1.337 Anfragen, keine fehlgeschlagen, 191 von 191 versteckten Zahlen gefunden, kein nicht-endlicher Wert im Engine-Protokoll, verfügbarer RAM nie unter 5,3 GiB.
+- **Selbstrettung:** Mit Stratas eingebauter Fehlerinjektion endete die auslösende Anfrage mit einem Fehler (HTTP 503), der Server startete die Engine einmal ohne die Tabelle neu und beantwortete die folgenden Anfragen, auf 0.2.17 mit beiden Modellen, auf 0.2.18 bis 0.2.30 mit dem Modell mit Steuervektor. Ein Prompt von 16K wurde danach mit rund 1.300 bis 1.360 Token je Sekunde gelesen, also im langsamen Modus, und die Zahl gefunden.
+- **Strom:** Beim Einlesen zieht die Karte mit der Tabelle 25 bis 30 W mehr (292 bis 300 W gegen 267 bis 270 W, am 18.11.2026 gegen das Release 0.2.14 gemessen). Weil das Einlesen halb so lange dauert, ist die Energie je gelesenem Token trotzdem rund halb so hoch: 0,033 bis 0,047 gegen 0,070 bis 0,087 Wh je 1.000 Token (0,037 beim Modell mit Steuervektor auf 0.2.30, 0,035 beim normalen). Beim Schreiben ist die Leistung gleich.
 - **Preis:** Die Antworten sind nicht Bit für Bit gleich wie ohne die Tabelle. Dazu kommen rund 0,6 GiB mehr Arbeitsspeicher nach dem Laden; das habe ich am 18.11.2026 mit denselben Schaltern auf dem Release 0.2.14 gemessen und auf späteren Versionen nicht neu aufgeschlüsselt.
 
 Nicht gemessen habe ich: die RX 7900 XT, eine Karte in einem vollen PCIe-x16-Steckplatz, ein anderes Modell oder Quant, Windows.
@@ -81,6 +81,7 @@ Nicht gemessen habe ich: die RX 7900 XT, eine Karte in einem vollen PCIe-x16-Ste
 
 | Strata | Bau | Was sich für den Patch geändert hat |
 |---|---|---|
+| 0.2.30 | `0.2.30-xtx3` | Patch unverändert. Das Release hat wieder kein Paket der Haupt-Engine für diese Karte (Engine 0.1.73 mit Control 0.1.79); neu sind Modelldateien v3 für Qwen4-35B-A3B, die Haupt-Engine als Standardweg, wenn eine Stufe nicht auf die Karte passt (NVIDIA, Intel), Pakete 0.1.79 der schlanken Qwen4-Engine, eine Start-Korrektur für AMD bei `--kv-grow` und Korrekturen an App und Terminal, für dieses Modell nichts. Meine Release-Kette hat ihn geprüft und am 13.12.2026 um 02:10 Uhr selbst umgestellt, ohne dass ich eingriff; von den 16 Ladungen dieses Baus schrieb eine 33 % langsamer (die erste des normalen Modells im Vergleich mit dem Vorgängerbau, im Vergleichsblock danach keine), von den 10 Ladungen des Pakets 0.2.30 keine ([Einzelheiten](https://github.com/faf-net/liberbench-ugreen-idx6011/blob/main/docs/releases.de.md)). |
 | 0.2.29 | `0.2.29-xtx3` | Patch unverändert. Das Release hat wieder kein Engine-Paket für diese Karte (Engine 0.1.73 mit Control 0.1.77); neu sind eine aktualisierte MTP-Schicht für Qwen4-35B-A3B, DFlash2 für NVIDIA und Korrekturen an der App, für dieses Modell nichts. Meine Release-Kette hat ihn geprüft und selbst umgestellt; im Vergleichsblock schrieb keine der 16 Ladungen dieses Baus langsamer, eine der 10 Ladungen des Pakets 0.2.29 schon ([Einzelheiten](https://github.com/faf-net/liberbench-ugreen-idx6011/blob/main/docs/releases.de.md)). |
 | 0.2.28 | `0.2.28-xtx3` | Patch unverändert. Das Release enthält kein Engine-Paket für diese Karte; als Release habe ich das Engine-Paket von 0.2.25 (Engine 0.1.73) mit Control 0.1.75.0 gemessen, dieser Bau übersetzt den Quelltext von 0.2.28. Neu sind ein Download-Dienst, eigene Modelldateien und Änderungen für Qwen4, für dieses Modell nichts. Im ersten Vergleichsblock schrieb die Variante mit Steuervektor in zwei von vier Ladungen langsamer (56,8 und 59,8 statt rund 68 Token/s), das unveränderte Paket 0.2.27 im selben Lauf in drei von vier; in der Wiederholung 40 Minuten später schrieb keine der 10 Ladungen dieses Baus langsamer ([Einzelheiten](https://github.com/faf-net/liberbench-ugreen-idx6011/blob/main/docs/releases.de.md)). |
 | 0.2.27 | `0.2.27-xtx3`, nicht in `main` | Patch unverändert, alle Prüfungen bestanden. Nicht übernommen, weil im Vergleichsblock bei beiden Modellen je zwei Ladungen langsamer schrieben; am selben Tag kam 0.2.28. |
@@ -116,7 +117,7 @@ Nötig sind Docker, ein Klon von Strata und die beiden Release-Pakete derselben 
 ```sh
 git clone https://github.com/Niko1221/Strata.git
 docker build -t strata-bau:rocm-7.10 -f bau/Dockerfile Strata/terminal
-python3 xtx_bauen.py v0.2.29 --quelle Strata --paket <paket> --ziel <ausgabe>
+python3 xtx_bauen.py v0.2.30 --quelle Strata --paket <paket> --ziel <ausgabe>
 ```
 
 Das Ergebnis sind `<ausgabe>/engine` und `<ausgabe>/control`, zu verwenden wie die Release-Pakete. `xtx_bauen.py` legt im Klon den Zweig `xtx-<version>` an und schreibt den Patch dort als Commit hinein; Git braucht dafür im Klon einen Namen und eine E-Mail-Adresse (`git config user.name`, `user.email`). Für v0.2.28 gibt es kein Paket `hip-rx7900`: Als `<paket>` dient dann ein Ordner mit `engine/` aus dem Paket von v0.2.25 (`strata-engine-0.1.73-linux-x86_64-hip-rx7900.tar.gz`) und `control/` aus `strata-control-0.1.75.0-linux-x86_64.tar.gz` von v0.2.28; die Engine selbst baut `xtx_bauen.py` ohnehin neu. (Für v0.2.23 war es ebenso, mit dem Paket von v0.2.22.) Die Zweige `xtx-0.2.28`, `xtx-0.2.25` und `xtx-0.2.23` bis `xtx-0.2.15` dieses Repositorys sind der gepatchte Quelltext, falls man lieber den liest oder baut.
